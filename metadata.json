@@ -1,0 +1,6 @@
+{
+  "name": "מערכת נוכחות ישיבה",
+  "description": "A real-time attendance tracking application for students and administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

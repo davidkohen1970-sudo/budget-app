@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "Absence": {
+      "title": "Absence",
+      "description": "Represents a student's attendance report for a specific date and session.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "description": "ID of the student from the students collection."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Name of the student (denormalized for easy display)."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date of the report (YYYY-MM-DD)."
+        },
+        "session": {
+          "type": "string",
+          "enum": ["morning", "afternoon", "full"],
+          "description": "The part of the day being reported."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["present", "absent", "military"],
+          "description": "Attendance status."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Reason for absence, if applicable."
+        },
+        "timestamp": {
+          "type": "object",
+          "description": "Firestore server timestamp."
+        }
+      },
+      "required": ["studentId", "studentName", "date", "session", "status", "timestamp"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Stores student information.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name"]
+    },
+    "AppSetting": {
+      "title": "AppSetting",
+      "description": "Global application settings like quota.",
+      "type": "object",
+      "properties": {
+        "totalStudents": { "type": "number" },
+        "allowedAbsentPercent": { "type": "number" },
+        "adminMessage": { "type": "string", "description": "A short message from the admin to all users." }
+      }
+    }
+  },
+  "firestore": {
+    "absences": {
+      "schema": "Absence",
+      "description": "Collection of attendance reports."
+    },
+    "students": {
+      "schema": "Student",
+      "description": "Registered students."
+    },
+    "settings": {
+      "schema": "AppSetting",
+      "description": "Global settings."
+    }
+  }
+}
